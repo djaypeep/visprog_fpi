@@ -1,0 +1,12 @@
+# Python bytecode and test caches
+*__pycache__/
+*.py[codz]
+.pytest_cache/
+
+# Local virtual environment and secrets
+.venv/
+.env
+
+# Generated evaluation outputs and archives
+outputs/
+*.zip

@@ -1,0 +1,21 @@
+# Core dependencies (Google Colab T4 + local tests)
+google-genai>=1.0.0
+python-dotenv>=1.0.0
+pillow>=10.0.0
+numpy>=1.26.0
+opencv-python>=4.8.0
+
+# Local computer vision / diffusion models (GPU T4)
+torch>=2.2.0
+torchvision>=0.17.0
+transformers>=4.45.0
+diffusers>=0.30.0
+accelerate>=0.30.0
+huggingface-hub>=0.25.0
+ultralytics>=8.3.0
+rapidocr>=2.0.0
+onnxruntime>=1.20.0
+
+# Notebook / UI / Testing
+ipywidgets>=7.7.0
+pytest>=8.0.0

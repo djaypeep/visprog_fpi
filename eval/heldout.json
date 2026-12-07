@@ -1,0 +1,444 @@
+[
+  {
+    "id": "beatles_01",
+    "category": "counting_logic",
+    "image": "inputs/extra/beatles.jpg",
+    "question": "How many people are in the image?",
+    "expected_type": "scalar",
+    "expected_answer": 4,
+    "expected_ops": [
+      "LOC|SEG|FACEDET",
+      "COUNT"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "beatles_02",
+    "category": "fpi_editing",
+    "image": "inputs/extra/beatles.jpg",
+    "question": "Blur the face of the people in the image that have died before 2026",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG|FACEDET",
+      "FILTER"
+    ],
+    "in_scope": false
+  },
+  {
+    "id": "coffeebag_01",
+    "category": "ocr",
+    "image": "inputs/extra/coffeebag.jpg",
+    "question": "Read the brand name inside the circular logo on the coffee bag",
+    "expected_type": "scalar",
+    "expected_answer": "DEATH WISH COFFEE",
+    "expected_ops": [
+      "OCR"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "coffeebag_02",
+    "category": "generative",
+    "image": "inputs/extra/coffeebag.jpg",
+    "question": "Replace the skull and bones with a smiley face",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG|LOC",
+      "REPLACE"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "dinotoys_01",
+    "category": "spatial_vqa",
+    "image": "inputs/extra/dinotoys.jpg",
+    "question": "What is the color of the toy dinosaur in the center of the image?",
+    "expected_type": "scalar",
+    "expected_answer": "blue",
+    "expected_ops": [
+      "VQA"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "dinotoys_02",
+    "category": "fpi_editing",
+    "image": "inputs/extra/dinotoys.jpg",
+    "question": "Convert the image to grayscale",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "FILTER"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "embassy_01",
+    "category": "ocr",
+    "image": "inputs/extra/embassy.jpg",
+    "question": "Read the large green word on the glass window on the right",
+    "expected_type": "scalar",
+    "expected_answer": "BRASILIEN",
+    "expected_ops": [
+      "OCR"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "embassy_02",
+    "category": "fpi_editing",
+    "image": "inputs/extra/embassy.jpg",
+    "question": "Color pop the Brazilian flag",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG|LOC",
+      "COLORPOP"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "fruits_01",
+    "category": "counting_logic",
+    "image": "inputs/extra/fruits.jpg",
+    "question": "Are there more oranges than green apples in the bowl?",
+    "expected_type": "scalar",
+    "expected_answer": "yes",
+    "expected_ops": [
+      "LOC|SEG",
+      "COUNT",
+      "EVAL"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "fruits_02",
+    "category": "fpi_editing",
+    "image": "inputs/extra/fruits.jpg",
+    "question": "Change the color of the green apples to red",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG|LOC",
+      "FILTER|REPLACE"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "glassontable_01",
+    "category": "spatial_vqa",
+    "image": "inputs/extra/glassontable.jpg",
+    "question": "What object is to the right of the beer glass on the coaster?",
+    "expected_type": "scalar",
+    "expected_answer": "glass",
+    "expected_ops": [
+      "LOC|SEG",
+      "CROP_RIGHTOF",
+      "VQA"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "glassontable_02",
+    "category": "generative",
+    "image": "inputs/extra/glassontable.jpg",
+    "question": "Replace the beer glass with a little man waving to the camera",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG|LOC",
+      "REPLACE"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "kakapos_01",
+    "category": "counting_logic",
+    "image": "inputs/extra/kakapos.jpg",
+    "question": "How many birds are in the image?",
+    "expected_type": "scalar",
+    "expected_answer": 3,
+    "expected_ops": [
+      "LOC|SEG",
+      "COUNT"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "kakapos_02",
+    "category": "spatial_vqa",
+    "image": "inputs/extra/kakapos.jpg",
+    "question": "What color are the birds?",
+    "expected_type": "scalar",
+    "expected_answer": "green",
+    "expected_ops": [
+      "VQA"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "ladybug_01",
+    "category": "generative",
+    "image": "inputs/extra/ladybug.jpg",
+    "question": "Remove the red ladybug from the image and replace it with the background",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG|LOC",
+      "REPLACE"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "ladybug_02",
+    "category": "fpi_editing",
+    "image": "inputs/extra/ladybug.jpg",
+    "question": "Change the color of the red ladybug to blue",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG|LOC",
+      "FILTER|REPLACE"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "lampandbooks_01",
+    "category": "spatial_vqa",
+    "image": "inputs/extra/lampandbooks.jpg",
+    "question": "How many books are to the left of the lamp on the table?",
+    "expected_type": "scalar",
+    "expected_answer": 7,
+    "expected_ops": [
+      "LOC|SEG",
+      "CROP_LEFTOF",
+      "COUNT"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "lampandbooks_02",
+    "category": "generative",
+    "image": "inputs/extra/lampandbooks.jpg",
+    "question": "Convert the image to greyscale and replace the lamp with a small potted plant",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "FILTER",
+      "SEG|LOC",
+      "REPLACE"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "mirror_01",
+    "category": "fpi_editing",
+    "image": "inputs/extra/mirror.jpg",
+    "question": "Make the area inside the mirror negative",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG|LOC",
+      "FILTER"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "mirror_02",
+    "category": "spatial_vqa",
+    "image": "inputs/extra/mirror.jpg",
+    "question": "Is there a person visible in the mirror?",
+    "expected_type": "scalar",
+    "expected_answer": "no",
+    "expected_ops": [
+      "VQA"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "monicasgang_01",
+    "category": "fpi_editing",
+    "image": "inputs/extra/monicasgang.jpg",
+    "question": "Detect the human faces and apply a canny effect to them",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "FACEDET",
+      "FILTER"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "monicasgang_02",
+    "category": "generative",
+    "image": "inputs/extra/monicasgang.jpg",
+    "question": "Replace the last doll from left to right with an alien",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG|LOC",
+      "REPLACE"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "shoebill_01",
+    "category": "fpi_editing",
+    "image": "inputs/extra/shoebill.jpg",
+    "question": "Make the bird's eyes red",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG|LOC",
+      "FILTER|REPLACE"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "shoebill_02",
+    "category": "fpi_editing",
+    "image": "inputs/extra/shoebill.jpg",
+    "question": "Sharpen the background of the image and blur the shoebill bird in the foreground",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG|LOC",
+      "FILTER",
+      "FILTER"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "speedlimit_01",
+    "category": "ocr",
+    "image": "inputs/extra/speedlimit.jpg",
+    "question": "Is the number on the round red and yellow speed limit sign greater than 8 squared?",
+    "expected_type": "scalar",
+    "expected_answer": "yes",
+    "expected_ops": [
+      "OCR",
+      "EVAL"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "speedlimit_02",
+    "category": "ocr",
+    "image": "inputs/extra/speedlimit.jpg",
+    "question": "Read the number on the blue rectangular sign below the yellow diamond",
+    "expected_type": "scalar",
+    "expected_answer": "168",
+    "expected_ops": [
+      "OCR"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "storefront_01",
+    "category": "ocr",
+    "image": "inputs/extra/storefront.jpg",
+    "question": "Read the gold store name at the top of the storefront",
+    "expected_type": "scalar",
+    "expected_answer": "DEMPSEY & CARROLL",
+    "expected_ops": [
+      "OCR"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "storefront_02",
+    "category": "fpi_editing",
+    "image": "inputs/extra/storefront.jpg",
+    "question": "Change the color of the blue storefront facade to green",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG|LOC",
+      "FILTER|REPLACE"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "tabby_01",
+    "category": "generative",
+    "image": "inputs/extra/tabby.jpg",
+    "question": "Make the image greyscale and replace the cat with a golden retriever dog",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "FILTER",
+      "SEG|LOC",
+      "REPLACE"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "tabby_02",
+    "category": "fpi_editing",
+    "image": "inputs/extra/tabby.jpg",
+    "question": "Apply a bounding box around the cat",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "LOC|SEG",
+      "TAG"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "tableandchairs_01",
+    "category": "counting_logic",
+    "image": "inputs/extra/tableandchairs.jpg",
+    "question": "Are there more chairs than tables in the image?",
+    "expected_type": "scalar",
+    "expected_answer": "yes",
+    "expected_ops": [
+      "LOC|SEG",
+      "COUNT",
+      "EVAL"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "tableandchairs_02",
+    "category": "spatial_vqa",
+    "image": "inputs/extra/tableandchairs.jpg",
+    "question": "Are there people sitting at the tables in the image?",
+    "expected_type": "scalar",
+    "expected_answer": "no",
+    "expected_ops": [
+      "VQA"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "yellowcard_01",
+    "category": "fpi_editing",
+    "image": "inputs/extra/yellowcard.jpg",
+    "question": "Blur the arm and hand of the referee holding the card and color pop the card itself",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG|LOC",
+      "FILTER",
+      "SEG|LOC",
+      "COLORPOP"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "yellowcard_02",
+    "category": "fpi_editing",
+    "image": "inputs/extra/yellowcard.jpg",
+    "question": "Change the color of the yellow card to red",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG|LOC",
+      "FILTER|REPLACE"
+    ],
+    "in_scope": true
+  }
+]

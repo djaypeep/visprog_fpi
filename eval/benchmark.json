@@ -1,0 +1,917 @@
+[
+  {
+    "id": "animemkefriends_01",
+    "category": "counting_logic",
+    "image": "inputs/animemkefriends.jpg",
+    "question": "How many people are in the image?",
+    "expected_type": "scalar",
+    "expected_answer": 3,
+    "expected_ops": [
+      "LOC|SEG|FACEDET",
+      "COUNT"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "animemkefriends_02",
+    "category": "ocr",
+    "image": "inputs/animemkefriends.jpg",
+    "question": "Read the text on the speed limit sign at the top of the image",
+    "expected_type": "scalar",
+    "expected_answer": "15 MPH",
+    "expected_ops": [
+      "OCR"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "astpcrew_01",
+    "category": "counting_logic",
+    "image": "inputs/astpcrew.jpg",
+    "question": "How many astronauts are in the image?",
+    "expected_type": "scalar",
+    "expected_answer": 5,
+    "expected_ops": [
+      "LOC|SEG|FACEDET",
+      "COUNT"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "astpcrew_02",
+    "category": "fpi_editing",
+    "image": "inputs/astpcrew.jpg",
+    "question": "Detect the faces and apply pixelate on the faces",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "FACEDET|LOC",
+      "FILTER"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "barblokes_01",
+    "category": "fpi_editing",
+    "image": "inputs/barblokes.jpg",
+    "question": "Detect the faces and apply blur on the faces",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "FACEDET|LOC",
+      "FILTER"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "barblokes_02",
+    "category": "spatial_vqa",
+    "image": "inputs/barblokes.jpg",
+    "question": "What color is the tablecloth?",
+    "expected_type": "scalar",
+    "expected_answer": "red",
+    "expected_ops": [
+      "VQA"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "beaglebowl_01",
+    "category": "spatial_vqa",
+    "image": "inputs/beaglebowl.jpg",
+    "question": "Is there a dog bowl to the right of the dog?",
+    "expected_type": "scalar",
+    "expected_answer": "yes",
+    "expected_ops": [
+      "LOC|SEG",
+      "CROP_RIGHTOF"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "beaglebowl_02",
+    "category": "fpi_editing",
+    "image": "inputs/beaglebowl.jpg",
+    "question": "Create a color pop of the dog",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG",
+      "COLORPOP"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "beer_01",
+    "category": "counting_logic",
+    "image": "inputs/beer.jpg",
+    "question": "How many beer glasses are in the image?",
+    "expected_type": "scalar",
+    "expected_answer": 2,
+    "expected_ops": [
+      "LOC|SEG",
+      "COUNT"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "beer_02",
+    "category": "generative",
+    "image": "inputs/beer.jpg",
+    "question": "Replace the second glass of beer with a glass of wine",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG",
+      "SELECT",
+      "REPLACE"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "breakfast_01",
+    "category": "counting_logic",
+    "image": "inputs/breakfast.jpg",
+    "question": "How many bananas are on the cutting board?",
+    "expected_type": "scalar",
+    "expected_answer": 2,
+    "expected_ops": [
+      "LOC|SEG",
+      "COUNT"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "breakfast_02",
+    "category": "fpi_editing",
+    "image": "inputs/breakfast.jpg",
+    "question": "Draw bounding boxes around the tomatoes",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "LOC|SEG",
+      "TAG"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "carsparkeduk_01",
+    "category": "fpi_editing",
+    "image": "inputs/carsparkeduk.jpg",
+    "question": "Draw bounding boxes around all cars in the image",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "LOC|SEG",
+      "TAG"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "carsparkeduk_02",
+    "category": "spatial_vqa",
+    "image": "inputs/carsparkeduk.jpg",
+    "question": "Is there a plane flying above the parked cars?",
+    "expected_type": "scalar",
+    "expected_answer": "no",
+    "expected_ops": [
+      "LOC|SEG",
+      "CROP_ABOVE"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "catbench_01",
+    "category": "spatial_vqa",
+    "image": "inputs/catbench.jpg",
+    "question": "What piece of furniture is to the right of the cat?",
+    "expected_type": "scalar",
+    "expected_answer": "chair",
+    "expected_ops": [
+      "LOC|SEG",
+      "CROP_RIGHTOF",
+      "VQA"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "catbench_02",
+    "category": "fpi_editing",
+    "image": "inputs/catbench.jpg",
+    "question": "Blur the background keeping the cat in focus",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG",
+      "BGBLUR"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "catedralnossasenhoradaconceicao_01",
+    "category": "fpi_editing",
+    "image": "inputs/catedralnossasenhoradaconceicao.jpg",
+    "question": "Apply canny edge detection only on the church",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG|LOC",
+      "FILTER"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "catedralnossasenhoradaconceicao_02",
+    "category": "spatial_vqa",
+    "image": "inputs/catedralnossasenhoradaconceicao.jpg",
+    "question": "Is the sky above the church clear or cloudy?",
+    "expected_type": "scalar",
+    "expected_answer": "clear",
+    "expected_ops": [
+      "VQA"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "catnexttochairpainting_01",
+    "category": "fpi_editing",
+    "image": "inputs/catnexttochairpainting.jpg",
+    "question": "Apply sepia filter to the entire image",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "FILTER"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "catnexttochairpainting_02",
+    "category": "spatial_vqa",
+    "image": "inputs/catnexttochairpainting.jpg",
+    "question": "Crop the image to show only the cat",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "LOC|SEG",
+      "CROP"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "coffeecups_01",
+    "category": "counting_logic",
+    "image": "inputs/coffeecups.jpg",
+    "question": "How many coffee cups are in the image?",
+    "expected_type": "scalar",
+    "expected_answer": 4,
+    "expected_ops": [
+      "LOC|SEG",
+      "COUNT"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "coffeecups_02",
+    "category": "generative",
+    "image": "inputs/coffeecups.jpg",
+    "question": "Replace the second coffee cup from the left with a red apple",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG",
+      "SELECT",
+      "REPLACE"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "coffeecupsashtray_01",
+    "category": "counting_logic",
+    "image": "inputs/coffeecupsashtray.jpg",
+    "question": "How many white coffee mugs are on the table?",
+    "expected_type": "scalar",
+    "expected_answer": 2,
+    "expected_ops": [
+      "LOC|SEG",
+      "COUNT"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "coffeecupsashtray_02",
+    "category": "spatial_vqa",
+    "image": "inputs/coffeecupsashtray.jpg",
+    "question": "What black object is located above the coffee cups?",
+    "expected_type": "scalar",
+    "expected_answer": "ashtray",
+    "expected_ops": [
+      "LOC|SEG",
+      "CROP_ABOVE"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "darkalley_01",
+    "category": "fpi_editing",
+    "image": "inputs/darkalley.jpg",
+    "question": "Apply equalize filter to the left half of the image",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "FILTER"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "darkalley_02",
+    "category": "spatial_vqa",
+    "image": "inputs/darkalley.jpg",
+    "question": "Is this scene taken during the day or at night?",
+    "expected_type": "scalar",
+    "expected_answer": "night",
+    "expected_ops": [
+      "VQA"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "digitalmenuboard_01",
+    "category": "ocr",
+    "image": "inputs/digitalmenuboard.jpg",
+    "question": "Read the yellow category title directly above KIDS MENU on the left menu screen",
+    "expected_type": "scalar",
+    "expected_answer": "QUESADILLAS",
+    "expected_ops": [
+      "OCR"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "digitalmenuboard_02",
+    "category": "fpi_editing",
+    "image": "inputs/digitalmenuboard.jpg",
+    "question": "Apply a bounding box around the text 'CHILAQUILES BURRITO'",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "LOC_TEXT",
+      "TAG"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "dogrunningfield_01",
+    "category": "fpi_editing",
+    "image": "inputs/dogrunningfield.jpg",
+    "question": "Create a color pop of the dog",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG",
+      "COLORPOP"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "dogrunningfield_02",
+    "category": "fpi_editing",
+    "image": "inputs/dogrunningfield.jpg",
+    "question": "Blur the background keeping the dog in focus",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG",
+      "BGBLUR"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "eastonlodgegardenscafe_01",
+    "category": "fpi_editing",
+    "image": "inputs/eastonlodgegardenscafe.jpg",
+    "question": "Draw bounding boxes around the umbrellas",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "LOC|SEG",
+      "TAG"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "eastonlodgegardenscafe_02",
+    "category": "counting_logic",
+    "image": "inputs/eastonlodgegardenscafe.jpg",
+    "question": "Are there any bicycles in this scene?",
+    "expected_type": "scalar",
+    "expected_answer": "no",
+    "expected_ops": [
+      "LOC|SEG",
+      "COUNT",
+      "EVAL"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "exitus_01",
+    "category": "ocr",
+    "image": "inputs/exitus.jpg",
+    "question": "Read the exit number on the top green sign",
+    "expected_type": "scalar",
+    "expected_answer": "255",
+    "expected_ops": [
+      "OCR"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "exitus_02",
+    "category": "generative",
+    "image": "inputs/exitus.jpg",
+    "question": "Add a flying dragon to the sky in the image",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "LOC|SEG",
+      "REPLACE"
+    ],
+    "in_scope": false
+  },
+  {
+    "id": "foggyforest_01",
+    "category": "fpi_editing",
+    "image": "inputs/foggyforest.jpg",
+    "question": "Apply equalize filter to enhance contrast in the foggy forest",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "FILTER"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "foggyforest_02",
+    "category": "counting_logic",
+    "image": "inputs/foggyforest.jpg",
+    "question": "How many cars are in the forest?",
+    "expected_type": "scalar",
+    "expected_answer": 0,
+    "expected_ops": [
+      "LOC|SEG",
+      "COUNT"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "gempebbles_01",
+    "category": "fpi_editing",
+    "image": "inputs/gempebbles.jpg",
+    "question": "Apply sobel edge detection to the image",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "FILTER"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "gempebbles_02",
+    "category": "fpi_editing",
+    "image": "inputs/gempebbles.jpg",
+    "question": "Apply a bounding box around the 'Tiger Eye' gemstone",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "LOC|SEG",
+      "SELECT",
+      "TAG"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "gemstones_01",
+    "category": "counting_logic",
+    "image": "inputs/gemstones.jpg",
+    "question": "How many gemstones are on the wooden surface?",
+    "expected_type": "scalar",
+    "expected_answer": 6,
+    "expected_ops": [
+      "LOC|SEG",
+      "COUNT"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "gemstones_02",
+    "category": "fpi_editing",
+    "image": "inputs/gemstones.jpg",
+    "question": "Create a color pop of the malachite gemstone in the image",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG",
+      "COLORPOP"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "gta4ad_01",
+    "category": "ocr",
+    "image": "inputs/gta4ad.jpg",
+    "question": "Read the game release date on the Grand Theft Auto billboard",
+    "expected_type": "scalar",
+    "expected_answer": "OCTOBER 29, 2009",
+    "expected_ops": [
+      "OCR"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "gta4ad_02",
+    "category": "fpi_editing",
+    "image": "inputs/gta4ad.jpg",
+    "question": "Apply greyscale filter to the entire image",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "FILTER"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "gta5ad_01",
+    "category": "ocr",
+    "image": "inputs/gta5ad.jpg",
+    "question": "Read the station name on the subway entrance sign",
+    "expected_type": "scalar",
+    "expected_answer": "Grand Army Plaza",
+    "expected_ops": [
+      "OCR"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "gta5ad_02",
+    "category": "fpi_editing",
+    "image": "inputs/gta5ad.jpg",
+    "question": "Apply a color pop effect to the Grand Theft Auto V advertisement",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG",
+      "COLORPOP"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "gta6ad_01",
+    "category": "ocr",
+    "image": "inputs/gta6ad.jpg",
+    "question": "Read the last word on the purple banner",
+    "expected_type": "scalar",
+    "expected_answer": "CITY",
+    "expected_ops": [
+      "OCR"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "gta6ad_02",
+    "category": "fpi_editing",
+    "image": "inputs/gta6ad.jpg",
+    "question": "Blur the faces of the people in the subway station",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "FACEDET|LOC",
+      "FILTER"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "hippos_01",
+    "category": "counting_logic",
+    "image": "inputs/hippos.jpg",
+    "question": "How many hippos are in the image?",
+    "expected_type": "scalar",
+    "expected_answer": 2,
+    "expected_ops": [
+      "LOC|SEG",
+      "COUNT"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "hippos_02",
+    "category": "generative",
+    "image": "inputs/hippos.jpg",
+    "question": "Replace the largest hippo with a rhinoceros",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG",
+      "SELECT",
+      "REPLACE"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "honystorrers_01",
+    "category": "ocr",
+    "image": "inputs/honystorrers.jpg",
+    "question": "Read the university name written at the bottom of the illustration",
+    "expected_type": "scalar",
+    "expected_answer": "UNIVERSITÄT ZÜRICH",
+    "expected_ops": [
+      "OCR"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "honystorrers_02",
+    "category": "fpi_editing",
+    "image": "inputs/honystorrers.jpg",
+    "question": "Apply invert filter to the image",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "FILTER"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "jazzgumbostorefront_01",
+    "category": "ocr",
+    "image": "inputs/jazzgumbostorefront.jpg",
+    "question": "Read the main store name on the red neon sign",
+    "expected_type": "scalar",
+    "expected_answer": "JAZZ GUMBO",
+    "expected_ops": [
+      "OCR"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "jazzgumbostorefront_02",
+    "category": "ocr",
+    "image": "inputs/jazzgumbostorefront.jpg",
+    "question": "What percentage discount is shown on the yellow sign on the left?",
+    "expected_type": "scalar",
+    "expected_answer": "50%",
+    "expected_ops": [
+      "OCR"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "localshop_01",
+    "category": "ocr",
+    "image": "inputs/localshop.jpg",
+    "question": "Read the full text in orange letters on the left blue sign",
+    "expected_type": "scalar",
+    "expected_answer": "INN EDEN HOTEL",
+    "expected_ops": [
+      "OCR"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "localshop_02",
+    "category": "counting_logic",
+    "image": "inputs/localshop.jpg",
+    "question": "How many people are in the image?",
+    "expected_type": "scalar",
+    "expected_answer": 5,
+    "expected_ops": [
+      "LOC|SEG|FACEDET",
+      "COUNT"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "manplane_01",
+    "category": "spatial_vqa",
+    "image": "inputs/manplane.jpg",
+    "question": "Is there a man to the right of the airplane?",
+    "expected_type": "scalar",
+    "expected_answer": "no",
+    "expected_ops": [
+      "LOC|SEG",
+      "CROP_RIGHTOF"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "manplane_02",
+    "category": "ocr",
+    "image": "inputs/manplane.jpg",
+    "question": "Read the registration number painted on the red tail of the airplane",
+    "expected_type": "scalar",
+    "expected_answer": "N1673M",
+    "expected_ops": [
+      "OCR"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "mickey_01",
+    "category": "fpi_editing",
+    "image": "inputs/mickey.jpg",
+    "question": "Apply greyscale filter to Mickey Mouse only",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG|LOC",
+      "FILTER"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "mickey_02",
+    "category": "generative",
+    "image": "inputs/mickey.jpg",
+    "question": "Replace Mickey Mouse's red shorts with blue shorts",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG",
+      "FILTER|REPLACE"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "montanuniversitat_01",
+    "category": "fpi_editing",
+    "image": "inputs/montanuniversitat.jpg",
+    "question": "Apply emboss filter to the building",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "FILTER"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "montanuniversitat_02",
+    "category": "fpi_editing",
+    "image": "inputs/montanuniversitat.jpg",
+    "question": "Apply canny edge detection to the entire image",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "FILTER"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "oldportrait_01",
+    "category": "counting_logic",
+    "image": "inputs/oldportrait.jpg",
+    "question": "How many people are in the portrait?",
+    "expected_type": "scalar",
+    "expected_answer": 4,
+    "expected_ops": [
+      "LOC|SEG|FACEDET",
+      "COUNT"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "oldportrait_02",
+    "category": "counting_logic",
+    "image": "inputs/oldportrait.jpg",
+    "question": "How many women are in the portrait?",
+    "expected_type": "scalar",
+    "expected_answer": 2,
+    "expected_ops": [
+      "LOC|SEG|FACEDET",
+      "COUNT"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "parkedcars_01",
+    "category": "counting_logic",
+    "image": "inputs/parkedcars.jpg",
+    "question": "How many blue cars are in the row?",
+    "expected_type": "scalar",
+    "expected_answer": 2,
+    "expected_ops": [
+      "LOC|SEG",
+      "COUNT"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "parkedcars_02",
+    "category": "generative",
+    "image": "inputs/parkedcars.jpg",
+    "question": "Replace the red car with a yellow taxi",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "SEG",
+      "REPLACE"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "rodovia_01",
+    "category": "ocr",
+    "image": "inputs/rodovia.jpg",
+    "question": "Read the first city name on the green highway sign on the right",
+    "expected_type": "scalar",
+    "expected_answer": "Campinas",
+    "expected_ops": [
+      "OCR"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "rodovia_02",
+    "category": "fpi_editing",
+    "image": "inputs/rodovia.jpg",
+    "question": "Apply threshold filter to the image",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "FILTER"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "sanfrancisco_01",
+    "category": "ocr",
+    "image": "inputs/sanfrancisco.jpg",
+    "question": "Read the street name on the green street sign at the top right",
+    "expected_type": "scalar",
+    "expected_answer": "Beach",
+    "expected_ops": [
+      "OCR"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "sanfrancisco_02",
+    "category": "fpi_editing",
+    "image": "inputs/sanfrancisco.jpg",
+    "question": "Apply cool filter to the image",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "FILTER"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "strrawberrybubblegums_01",
+    "category": "ocr",
+    "image": "inputs/strrawberrybubblegums.png",
+    "question": "How many 'R's are in the image",
+    "expected_type": "scalar",
+    "expected_answer": 3,
+    "expected_ops": [
+      "OCR",
+      "EVAL"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "strrawberrybubblegums_02",
+    "category": "fpi_editing",
+    "image": "inputs/strrawberrybubblegums.png",
+    "question": "Apply bounding boxes to all the 'R's in the image",
+    "expected_type": "image",
+    "expected_answer": null,
+    "expected_ops": [
+      "LOC|SEG",
+      "TAG"
+    ],
+    "in_scope": false
+  },
+  {
+    "id": "torontomenuboard_01",
+    "category": "counting_logic",
+    "image": "inputs/torontomenuboard.jpg",
+    "question": "How many menu boards are hanging on the wall?",
+    "expected_type": "scalar",
+    "expected_answer": 2,
+    "expected_ops": [
+      "LOC|SEG|FACEDET",
+      "COUNT"
+    ],
+    "in_scope": true
+  },
+  {
+    "id": "torontomenuboard_02",
+    "category": "spatial_vqa",
+    "image": "inputs/torontomenuboard.jpg",
+    "question": "Is CAPPUCCINO listed on the left or right menu board?",
+    "expected_type": "scalar",
+    "expected_answer": "left",
+    "expected_ops": [
+      "VQA"
+    ],
+    "in_scope": true
+  }
+]
