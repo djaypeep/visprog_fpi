@@ -37,7 +37,7 @@ ExecutionResult (answer/image + stateless Visual Rationale HTML in src/vis.py)
 | Category | Operator(s) | Technique / Default Checkpoint | Runtime | API Calls |
 |---|---|---|---|:---:|
 | **Planning** | `ProgramGenerator` | Gemini API (`gemini-4-hydrogen` + fallback + disk cache + optional RPM pacing) | API | **1** *(0 cached)* |
-| **Logic / Control** | `EVAL`, `COUNT`, `RESULT` | Restricted AST evaluator (`safe_eval_expr` with arithmetic, logic, and safe `str` ops) | Local CPU | **0** |
+| **Logic / Control** | `EVAL`, `COUNT`, `RESULT` | Region counting (`COUNT`), restricted AST evaluator (`safe_eval_expr` with arithmetic, logic, and safe `str` ops), and final output (`RESULT`) | Local CPU | **0** |
 | **Geometry** | `CROP`, `CROP_RIGHTOF`, `CROP_LEFTOF`, `CROP_ABOVE`, `CROP_BELOW` | Canonical VisProg centroid `(cx, cy)` + `1.15x` expansion | Local CPU | **0** |
 | **Localization** | `LOC` | `IDEA-Research/grounding-dino-base` (`0.28/0.24`) + IoU NMS (`0.60`) + container suppression (plus `TOP`/`BOTTOM`/`LEFT`/`RIGHT`) | Local GPU | **0** |
 | **Scene Text** | `LOC_TEXT` | `RapidOCR` (ONNX on CPU, 0 VRAM) with exact/fuzzy matching and proportional horizontal slicing | Local CPU | **0** |
@@ -75,9 +75,8 @@ visprog_fpi/
 │   ├── run_example.py        # Single-image CLI entrypoint
 │   └── verify_t4_gate.py     # T4 VRAM (< 14.5 GB) and GPU<->RAM swap smoke gate
 ├── eval/
-│   ├── benchmark.json        # 72 cases (70 in_scope [38 scalar, 32 image] + 2 out_of_scope)
-│   └── visprog_original.json # 6 original VisProg comparison cases
-├── inputs/              # 36 benchmark images + `inputs/extra/` (17 extra images) + `inputs/visprog_original/` (3 classic VisProg)
+│   └── benchmark.json        # 72 cases (70 in_scope [38 scalar, 32 image] + 2 out_of_scope)
+├── inputs/              # 36 benchmark images + `inputs/extra/` (17 extra images)
 └── tests/               # Offline CPU unit test suite (`conftest.py` + `test_*.py`, mocks only)
 ```
 
@@ -100,9 +99,8 @@ visprog_fpi/
 # 1. Offline unit test suite (no GPU, no API, no model downloads)
 python -m pytest tests -v
 
-# 2. Dry-run validation across benchmark datasets
+# 2. Dry-run validation on the benchmark dataset
 python scripts/run_eval.py --benchmark eval/benchmark.json --dry-run
-python scripts/run_eval.py --benchmark eval/visprog_original.json --dry-run
 
 # 3. Single-image CLI example
 python scripts/run_example.py --image inputs/dogrunningfield.jpg --question "Create a color pop of the dog"
